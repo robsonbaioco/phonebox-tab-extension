@@ -58,3 +58,6 @@ The extension follows the browser's language, in 24 languages.
 ## License
 
 [MIT](LICENSE)
+
+The icon is the [PhoneBox](https://github.com/ersinkoc/phonebox) logo, Copyright (c) 2026 Ersin KOÇ, used under the
+project's [MIT license](https://github.com/ersinkoc/phonebox/blob/main/LICENSE).
