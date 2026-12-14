@@ -7,25 +7,32 @@ The video keeps playing on the computer, with its sound. It works in Chrome, Edg
 
 This is a community add-on. It isn't part of PhoneBox, and PhoneBox doesn't review or ship it.
 
-> **Status: it needs a change in the PhoneBox agent that isn't in PhoneBox yet.** The agent refuses requests from
-> browser extensions, so the official agent answers this one with `403`. The agent side is the browser-tab camera's
-> two paths accepting this extension's origin (`chrome-extension://kmgkiidlhpikpbmcjfkncgkbjbjcichp`) and the
-> `GET /api/camera/tabs` list. Both are in [ersinkoc/phonebox#1412](https://github.com/ersinkoc/phonebox/pull/1412),
-> which wasn't merged. Until PhoneBox accepts a version of it, the extension only works with an agent built from that
-> change.
->
-> Without the extension, PhoneBox's own **Share a tab…** page (Settings › General › Cameras) already sends a whole
-> tab, or the part of it you mark, through the browser's own sharing prompt.
+It needs **PhoneBox 0.11.1 or later**. PhoneBox trusts no browser extension by itself: you allow this one by adding its
+ID in the settings (step 2 below), and removing the ID shuts it out at once.
+
+Without the extension, PhoneBox's own **Share a tab…** page (Settings › General › Cameras) already sends a whole tab, or
+the part of it you mark, through the browser's own sharing prompt.
 
 ## Set it up
 
-1. In PhoneBox, open **Settings › General › Cameras**, turn on **Show this computer’s screen in Camera widgets**,
-   press **Add a browser tab**, save, and pick that camera in a Camera widget.
-2. Download this repository (**Code › Download ZIP**) and unzip it.
-3. In the browser, open `chrome://extensions` (Edge: `edge://extensions`), turn on **Developer mode**, press
+1. In PhoneBox, open **Settings › General › Cameras**, turn on **Show this computer’s screen in Camera widgets** and
+   press **Add a browser tab**. If your phone is connected over Wi-Fi, also tick **Also to a phone over Wi-Fi**.
+2. In the same place, add this line to **Browser extensions allowed to send a tab**:
+
+   ```
+   kmgkiidlhpikpbmcjfkncgkbjbjcichp
+   ```
+
+   It is this extension's ID, the same on every computer; `chrome://extensions` shows it once the extension is loaded.
+3. Save, and pick the browser tab in a Camera widget.
+4. Download this repository (**Code › Download ZIP**) and unzip it.
+5. In the browser, open `chrome://extensions` (Edge: `edge://extensions`), turn on **Developer mode**, press
    **Load unpacked** and choose the unzipped folder. Browsers managed by an organization may not allow this.
-4. Play a video, press the extension's button and **Send this tab’s video**. A red dot on the button shows the tab is
+6. Play a video, press the extension's button and **Send this tab’s video**. A red dot on the button shows the tab is
    being sent. If you run more than one browser-tab camera, pick which one first.
+
+If the button says PhoneBox isn't answering, check that PhoneBox is running, that the ID from step 2 is saved, and that
+the port under **Advanced** is PhoneBox's (8765 unless you changed it).
 
 The page can stay in the background. Pictures go out only while a Camera widget on the phone shows that camera; the
 rest of the time the extension only asks once a second. **Stop sending**, closing the tab or reloading the page ends it.
@@ -46,7 +53,7 @@ Nothing goes to any other address. No analytics, no accounts.
 
 ## Languages
 
-The extension follows the browser's language, in the same 24 languages as PhoneBox.
+The extension follows the browser's language, in 24 languages.
 
 ## License
 
