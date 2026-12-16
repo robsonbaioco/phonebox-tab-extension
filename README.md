@@ -38,6 +38,10 @@ type it under **Advanced**.
 The page can stay in the background. Pictures go out only while a Camera widget on the phone shows that camera; the
 rest of the time the extension only asks once a second. **Stop sending**, closing the tab or reloading the page ends it.
 
+It isn't a video stream: the phone gets separate pictures, at most 10 a second (the rate set for the camera in
+PhoneBox, which the Camera widget caps at 10), so motion looks choppier than on the computer, however fast the
+sending is. The pictures are up to 854 pixels wide, so an older phone on Wi-Fi keeps up.
+
 A video the site protects (Netflix, Prime Video, Disney+ and other DRM players) can't be read by the browser, so it
 can't be sent.
 
