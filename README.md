@@ -31,8 +31,9 @@ the part of it you mark, through the browser's own sharing prompt.
 6. Play a video, press the extension's button and **Send this tab’s video**. A red dot on the button shows the tab is
    being sent. If you run more than one browser-tab camera, pick which one first.
 
-If the button says PhoneBox isn't answering, check that PhoneBox is running, that the ID from step 2 is saved, and that
-the port under **Advanced** is PhoneBox's (8765 unless you changed it).
+The extension finds PhoneBox by itself on its usual port (8765) or one of the 20 after it. If it says PhoneBox isn't
+answering, check that PhoneBox is running and that the ID from step 2 is saved. If you chose another port in PhoneBox,
+type it under **Advanced**.
 
 The page can stay in the background. Pictures go out only while a Camera widget on the phone shows that camera; the
 rest of the time the extension only asks once a second. **Stop sending**, closing the tab or reloading the page ends it.
@@ -44,8 +45,8 @@ can't be sent.
 
 - `activeTab` and `scripting`: when you press the button, it looks for the video in that tab only and copies its
   picture there, into JPEG pictures. It reads no other tab and nothing else of the page.
-- `http://127.0.0.1/*`: it talks only to the PhoneBox agent on this computer (port 8765, or the one under
-  **Advanced**). The pictures go to the agent, which passes them to the phone like any browser-tab camera, under the
+- `http://127.0.0.1/*`: it talks only to the PhoneBox agent on this computer (the port under **Advanced**, or
+  8765 to 8785 while it looks for PhoneBox). The pictures go to the agent, which passes them to the phone like any browser-tab camera, under the
   same switches and "Screen" sign.
 - `storage`: the port and which tabs are being sent, in the browser's extension storage.
 

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_name__",
   "description": "__MSG_description__",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "default_locale": "en",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlFppbl2igYYxbLPv+q5AI5B/RQQcu1iy/cOjZzhNv8CD95nFob507Pahb3NTBtkKyJfonRX6aX4pz8ojkM7e7siAB+ejCDhjRLFDJ2sJa1rYejVT0S0HUFlqxQXTtrI492c2RvjJLg0fktAhqOYQ5cDHHlL1NtGGO0DCxYLkUjLyk2fnYWQaoJYpbuRQ22mgc7fC1co0r4ed2O/jxUxyPrSvVMfuutFjRf/g3/HOG/iApVo73EONvk7aSUTHpEZrNnpgVgivmONicvk6cr5TKWL2a7cuerKAfEAAVkQ/2P5ojKa2HNmkLuAiuJQi20Og0N27Nio2uuLwYIF5RoaieQIDAQAB",

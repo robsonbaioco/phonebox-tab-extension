@@ -4,6 +4,9 @@
 'use strict';
 
 const DEFAULT_PORT = 8765;
+// PhoneBox's setup offers the first free port above 8765 when another program has it: those are looked at too
+const NEARBY_PORTS = Array.from({ length: 21 }, (_, i) => DEFAULT_PORT + i);
+const PROBE_MS = 3000;
 
 async function port() {
   const { port } = await chrome.storage.local.get('port');
@@ -29,13 +32,29 @@ function keep(tabId, session) {
 }
 
 // The browser-tab cameras set up in PhoneBox (Settings › General › Cameras), and whether their switch is on.
+// The saved port is asked first; when PhoneBox isn't there, the usual ones are, and the one that answers is saved.
 async function list() {
+  const saved = await port();
+  const there = await probe(saved);
+  if (there) return there;
+  const others = NEARBY_PORTS.filter((p) => p !== saved);
+  const answers = await Promise.all(others.map(probe));
+  const i = answers.findIndex(Boolean);
+  if (i < 0) return { problem: 'noAgent' };
+  await chrome.storage.local.set({ port: others[i] });
+  return answers[i];
+}
+
+// What PhoneBox answers on this port, or null when nothing, or another program, does.
+async function probe(port) {
   try {
-    const r = await fetch(await agent('/api/camera/tabs'), { cache: 'no-store' });
-    if (!r.ok) return { problem: 'noAgent' };
-    return await r.json();
+    const r = await fetch(`http://127.0.0.1:${port}/api/camera/tabs`, {
+      cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(PROBE_MS),
+    });
+    const answer = r.ok ? await r.json() : null;
+    return typeof answer?.on === 'boolean' && Array.isArray(answer.tabs) ? answer : null;
   } catch (_) {
-    return { problem: 'noAgent' };
+    return null;
   }
 }
 
@@ -75,6 +94,16 @@ async function stop(tabId) {
   return { ok: true };
 }
 
+// The answer waits until the page's next picture is due (`rest` ms from now), or a second when none is wanted: it paces the
+// page, whose own timers the browser slows down in a background tab.
+async function paced(camera, data, rest) {
+  const began = performance.now();
+  const answer = await send(camera, data);
+  const wait = (answer.wanted ? Math.min(1000, Math.max(0, +rest || 0)) : 1000) - (performance.now() - began);
+  if (wait > 0 && answer.problem !== 'missing' && answer.problem !== 'off') await new Promise((r) => setTimeout(r, wait));
+  return answer;
+}
+
 // One picture (a JPEG as a data: URL), or none just to ask whether a Camera widget wants this camera now.
 async function send(camera, data) {
   const body = data ? await (await fetch(data)).blob() : new Blob([]);
@@ -98,7 +127,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       case 'port': await chrome.storage.local.set({ port: msg.port }); return { ok: true };
       case 'start': return start(msg.tabId, msg.camera, msg.fps);
       case 'stop': return stop(msg.tabId);
-      case 'frame': return send(msg.camera, msg.data);
+      case 'frame': return paced(msg.camera, msg.data, msg.rest);
       // the page's script gave up (the video was removed, or the site doesn't allow copying its picture)
       case 'ended': if (sender.tab) await keep(sender.tab.id, null); return { ok: true };
       default: return { problem: 'unknown' };

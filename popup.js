@@ -16,9 +16,10 @@ function say(key, kind = '') {
 async function render() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   tabId = tab?.id || 0;
+  const list = await ask({ cmd: 'list' }); // may find PhoneBox on another port, so the port is read after it
   const { session, port } = await ask({ cmd: 'state', tabId });
   $('port').value = port;
-  const list = await ask({ cmd: 'list' });
+  if (list.problem) $('advanced').open = true; // not found by itself: the port can be typed
   tabs = list.tabs || [];
   $('camera').replaceChildren(...tabs.map((c, i) => {
     const o = document.createElement('option');
