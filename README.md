@@ -42,8 +42,9 @@ It isn't a video stream: the phone gets separate pictures, at most 10 a second (
 PhoneBox, which the Camera widget caps at 10), so motion looks choppier than on the computer, however fast the
 sending is. The pictures are up to 854 pixels wide, so an older phone on Wi-Fi keeps up.
 
-A video the site protects (Netflix, Prime Video, Disney+ and other DRM players) can't be read by the browser, so it
-can't be sent.
+A video the site protects (Netflix, Prime Video, Disney+ and other DRM players) or serves from another origin without
+CORS permission can't be read by the extension, so it can't be sent. Use PhoneBox's own **Share a tab…** page for the
+second kind; DRM players usually come out black there too.
 
 ## What it can reach and what it sends
 
