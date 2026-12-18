@@ -7,6 +7,8 @@ for (const el of document.querySelectorAll('[data-msg]')) el.textContent = m(el.
 
 const ask = (msg) => chrome.runtime.sendMessage(msg);
 let tabId = 0, tabs = [];
+// the reasons to stop by itself that the panel explains
+const ENDINGS = ['protected', 'missing'];
 
 function say(key, kind = '') {
   $('status').textContent = m(key);
@@ -17,7 +19,7 @@ async function render() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   tabId = tab?.id || 0;
   const list = await ask({ cmd: 'list' }); // may find PhoneBox on another port, so the port is read after it
-  const { session, port } = await ask({ cmd: 'state', tabId });
+  const { session, ending, port } = await ask({ cmd: 'state', tabId });
   $('port').value = port;
   if (list.problem) $('advanced').open = true; // not found by itself: the port can be typed
   tabs = list.tabs || [];
@@ -34,6 +36,7 @@ async function render() {
   if (list.problem) return say('noAgent', 'problem');
   if (list.on === false) return say('off', 'problem');
   if (!tabs.length) return say('noCamera', 'problem');
+  if (!session && ENDINGS.includes(ending)) return say(ending, 'problem');
   say(session ? 'sending' : 'ready', session ? 'live' : '');
 }
 
@@ -48,5 +51,10 @@ $('port').onchange = async () => {
   const port = Number($('port').value);
   if (Number.isInteger(port) && port >= 1024 && port <= 65535) { await ask({ cmd: 'port', port }); render(); }
 };
+// the sending can end while the panel is open, e.g. at the first picture of a video that can't be read
+chrome.storage.session.onChanged.addListener((changes) => {
+  const was = changes.endings?.oldValue?.[tabId], now = changes.endings?.newValue?.[tabId];
+  if (now && now !== was) render();
+});
 
 render();

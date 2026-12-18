@@ -16,16 +16,21 @@ const agent = async (path) => `http://127.0.0.1:${await port()}${path}`;
 
 // tabId -> { camera, frameId }, kept across the worker's restarts
 async function sessions() { return (await chrome.storage.session.get('sessions')).sessions || {}; }
+// tabId -> why the page's script gave up by itself ('protected', 'missing'...), for the panel to say, until the next
+// start or until the page loads again
+async function endings() { return (await chrome.storage.session.get('endings')).endings || {}; }
 // Changes go one after another: two at once (two tabs closed together) would each write back what it read, and one
 // change would be lost.
 let changes = Promise.resolve();
-function keep(tabId, session) {
+function keep(tabId, session, ending = '') {
   const change = changes.then(async () => {
     const all = await sessions();
     if (session) all[tabId] = session; else delete all[tabId];
-    await chrome.storage.session.set({ sessions: all });
-    await chrome.action.setBadgeText({ tabId, text: session ? '●' : '' }).catch(() => {});
-    if (session) await chrome.action.setBadgeBackgroundColor({ tabId, color: '#dc2626' }).catch(() => {});
+    const why = await endings();
+    if (ending) why[tabId] = ending; else delete why[tabId];
+    await chrome.storage.session.set({ sessions: all, endings: why });
+    await chrome.action.setBadgeText({ tabId, text: session ? '●' : ending ? '!' : '' }).catch(() => {});
+    if (session || ending) await chrome.action.setBadgeBackgroundColor({ tabId, color: '#dc2626' }).catch(() => {});
   });
   changes = change.catch(() => {});
   return change;
@@ -123,13 +128,15 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   const run = async () => {
     switch (msg.cmd) {
       case 'list': return list();
-      case 'state': return { session: (await sessions())[msg.tabId] || null, port: await port() };
+      case 'state': return {
+        session: (await sessions())[msg.tabId] || null, ending: (await endings())[msg.tabId] || '', port: await port(),
+      };
       case 'port': await chrome.storage.local.set({ port: msg.port }); return { ok: true };
       case 'start': return start(msg.tabId, msg.camera, msg.fps);
       case 'stop': return stop(msg.tabId);
       case 'frame': return paced(msg.camera, msg.data, msg.rest);
       // the page's script gave up (the video was removed, or the site doesn't allow copying its picture)
-      case 'ended': if (sender.tab) await keep(sender.tab.id, null); return { ok: true };
+      case 'ended': if (sender.tab) await keep(sender.tab.id, null, msg.reason); return { ok: true };
       default: return { problem: 'unknown' };
     }
   };
@@ -144,4 +151,5 @@ chrome.tabs.onUpdated.addListener(async (tabId, info) => {
   if (info.status !== 'complete') return;
   const s = (await sessions())[tabId];
   if (s) await chrome.tabs.sendMessage(tabId, { cmd: 'ping' }, { frameId: s.frameId }).catch(() => keep(tabId, null));
+  else if ((await endings())[tabId]) await keep(tabId, null); // another page now: what ended on the old one is past
 });

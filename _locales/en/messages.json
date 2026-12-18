@@ -47,6 +47,9 @@
   "missing": {
     "message": "That camera was removed in PhoneBox."
   },
+  "protected": {
+    "message": "The site doesn’t let this video be read. Share the whole tab instead, in PhoneBox: Settings › General › Cameras › Share a tab…"
+  },
   "unknown": {
     "message": "Something went wrong. Try again."
   }

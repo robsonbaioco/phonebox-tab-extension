@@ -47,6 +47,9 @@
   "missing": {
     "message": "Die camera is verwijderd in PhoneBox."
   },
+  "protected": {
+    "message": "De site laat deze video niet uitlezen. Deel in plaats daarvan het hele tabblad, in PhoneBox: Instellingen › Algemeen › Camera’s › Een tabblad delen…"
+  },
   "unknown": {
     "message": "Er ging iets mis. Probeer het opnieuw."
   }

@@ -47,6 +47,9 @@
   "missing": {
     "message": "Essa câmara foi removida no PhoneBox."
   },
+  "protected": {
+    "message": "O site não permite ler este vídeo. Em vez disso, partilhe o separador inteiro, no PhoneBox: Definições › Geral › Câmaras › Partilhar um separador…"
+  },
   "unknown": {
     "message": "Algo correu mal. Tente de novo."
   }

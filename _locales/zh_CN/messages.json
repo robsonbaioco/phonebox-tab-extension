@@ -47,6 +47,9 @@
   "missing": {
     "message": "该摄像头已在 PhoneBox 中删除。"
   },
+  "protected": {
+    "message": "该网站不允许读取此视频。请改为共享整个标签页，在 PhoneBox 中：设置 › 通用 › 摄像头 › 共享标签页…"
+  },
   "unknown": {
     "message": "出了点问题，请重试。"
   }

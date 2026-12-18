@@ -47,6 +47,9 @@
   "missing": {
     "message": "Tato kamera byla v PhoneBoxu odstraněna."
   },
+  "protected": {
+    "message": "Web nedovoluje toto video číst. Místo toho sdílejte celou kartu, v PhoneBoxu: Nastavení › Obecné › Kamery › Sdílet kartu…"
+  },
   "unknown": {
     "message": "Něco se pokazilo. Zkuste to znovu."
   }

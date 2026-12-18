@@ -47,6 +47,9 @@
   "missing": {
     "message": "Bu kamera PhoneBox’ta kaldırıldı."
   },
+  "protected": {
+    "message": "Site bu videonun okunmasına izin vermiyor. Bunun yerine sekmenin tamamını paylaşın, PhoneBox’ta: Ayarlar › Genel › Kameralar › Bir sekme paylaş…"
+  },
   "unknown": {
     "message": "Bir şeyler ters gitti. Yeniden deneyin."
   }

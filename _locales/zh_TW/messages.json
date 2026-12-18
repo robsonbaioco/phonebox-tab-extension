@@ -47,6 +47,9 @@
   "missing": {
     "message": "該攝影機已在 PhoneBox 中刪除。"
   },
+  "protected": {
+    "message": "該網站不允許讀取此影片。請改為分享整個分頁，在 PhoneBox 中：設定 › 一般 › 攝影機 › 分享分頁…"
+  },
   "unknown": {
     "message": "發生問題，請再試一次。"
   }

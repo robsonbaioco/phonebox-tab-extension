@@ -47,6 +47,9 @@
   "missing": {
     "message": "Camera đó đã bị xóa trong PhoneBox."
   },
+  "protected": {
+    "message": "Trang web không cho đọc video này. Thay vào đó, hãy chia sẻ cả thẻ, trong PhoneBox: Cài đặt › Chung › Camera › Chia sẻ một thẻ…"
+  },
   "unknown": {
     "message": "Đã xảy ra lỗi. Hãy thử lại."
   }

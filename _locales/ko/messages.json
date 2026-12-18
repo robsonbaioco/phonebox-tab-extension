@@ -47,6 +47,9 @@
   "missing": {
     "message": "그 카메라는 PhoneBox에서 삭제되었습니다."
   },
+  "protected": {
+    "message": "사이트에서 이 동영상을 읽는 것을 허용하지 않습니다. 대신 탭 전체를 공유하세요. PhoneBox에서: 설정 › 일반 › 카메라 › 탭 공유…"
+  },
   "unknown": {
     "message": "문제가 발생했습니다. 다시 시도하세요."
   }

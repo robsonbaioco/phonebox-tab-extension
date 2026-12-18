@@ -47,6 +47,9 @@
   "missing": {
     "message": "Kamera itu sudah dihapus di PhoneBox."
   },
+  "protected": {
+    "message": "Situs tidak mengizinkan video ini dibaca. Sebagai gantinya, bagikan seluruh tab, di PhoneBox: Pengaturan › Umum › Kamera › Bagikan tab…"
+  },
   "unknown": {
     "message": "Terjadi kesalahan. Coba lagi."
   }

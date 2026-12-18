@@ -47,6 +47,9 @@
   "missing": {
     "message": "Camera a fost eliminată în PhoneBox."
   },
+  "protected": {
+    "message": "Site-ul nu permite citirea acestui videoclip. Partajează în schimb toată fila, în PhoneBox: Setări › General › Camere › Partajează o filă…"
+  },
   "unknown": {
     "message": "Ceva nu a mers. Încearcă din nou."
   }

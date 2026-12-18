@@ -47,6 +47,9 @@
   "missing": {
     "message": "Esa cámara se eliminó en PhoneBox."
   },
+  "protected": {
+    "message": "El sitio no permite leer este vídeo. Comparte la pestaña entera, en PhoneBox: Ajustes › General › Cámaras › Compartir una pestaña…"
+  },
   "unknown": {
     "message": "Algo salió mal. Inténtalo de nuevo."
   }

@@ -47,6 +47,9 @@
   "missing": {
     "message": "Ta kamera została usunięta w PhoneBox."
   },
+  "protected": {
+    "message": "Witryna nie pozwala odczytać tego filmu. Zamiast tego udostępnij całą kartę, w PhoneBox: Ustawienia › Ogólne › Kamery › Udostępnij kartę…"
+  },
   "unknown": {
     "message": "Coś poszło nie tak. Spróbuj ponownie."
   }

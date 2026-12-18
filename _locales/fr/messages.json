@@ -47,6 +47,9 @@
   "missing": {
     "message": "Cette caméra a été supprimée dans PhoneBox."
   },
+  "protected": {
+    "message": "Le site ne permet pas de lire cette vidéo. Partagez plutôt l’onglet entier, dans PhoneBox : Paramètres › Général › Caméras › Partager un onglet…"
+  },
   "unknown": {
     "message": "Un problème est survenu. Réessayez."
   }

@@ -47,6 +47,9 @@
   "missing": {
     "message": "Questa videocamera è stata rimossa in PhoneBox."
   },
+  "protected": {
+    "message": "Il sito non permette di leggere questo video. Condividi invece l’intera scheda, in PhoneBox: Impostazioni › Generali › Videocamere › Condividi una scheda…"
+  },
   "unknown": {
     "message": "Qualcosa è andato storto. Riprova."
   }

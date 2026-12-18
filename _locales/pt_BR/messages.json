@@ -47,6 +47,9 @@
   "missing": {
     "message": "Essa câmera foi removida no PhoneBox."
   },
+  "protected": {
+    "message": "O site não permite ler este vídeo. Em vez disso, transmita a aba inteira, no PhoneBox: Configurações › Geral › Câmeras › Transmitir uma aba…"
+  },
   "unknown": {
     "message": "Algo deu errado. Tente de novo."
   }
